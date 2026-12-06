@@ -47,6 +47,7 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: '${{ env.GO_VERSION }}'
+          cache: true
 
       # The generated corpus lives in the build cache's fuzz directory.
       # Restore the newest one and save a new key each run, so the corpus
@@ -61,7 +62,7 @@ jobs:
 
       - name: fuzz
         run: |
-          go test . -run '^$' -fuzz "^${{ matrix.target }}\$" \
+          go test . -run '^$' -fuzz "^${{ matrix.target }}$" \
             -fuzztime="$FUZZTIME"
 
       - name: upload failing input
@@ -92,6 +93,7 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: '${{ env.GO_VERSION }}'
+          cache: true
 
       - name: swarm
         run: |
